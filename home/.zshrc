@@ -23,10 +23,8 @@ compinit
 
 # Aliases
 
-alias ll="ls -lah"
-alias la="ls -A"
-alias l="ls -CF"
-
+eval "$(dircolors -b)"
+alias ls="ls --color=auto"
 alias vim="nvim"
 
 alias gs="git status"
