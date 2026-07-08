@@ -1,0 +1,155 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 0;
+}
+
+/* Bar window */
+window#waybar {
+    background: transparent;
+    color: #ebdbb2;
+}
+
+/* All pill sections share base style */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: #282828;
+    border-radius: 10px;
+    border: 1px solid #3c3836;
+    margin: 4px 0;
+    padding: 0 4px;
+}
+
+/* Workspace */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: #a89984;
+    background: transparent;
+    border-radius: 8px;
+    transition: all 150ms ease;
+}
+
+#workspaces button:hover {
+    background: #3c3836;
+    color: #ebdbb2;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: #282828;
+    background: #d79921;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background: #cc241d;
+    color: #ebdbb2;
+}
+
+#workspaces button.empty {
+    color: #504945;
+}
+
+/* Clock */
+#clock {
+    padding: 0 16px;
+    color: #ebdbb2;
+    letter-spacing: 0.04em;
+}
+
+/* Right-side module shared base */
+#network,
+#battery,
+#bluetooth,
+#tray {
+    padding: 0 12px;
+    color: #d5c4a1;
+    transition: color 150ms ease;
+}
+
+/* Network */
+#network {
+    color: #8ec07c;
+}
+
+#network.disconnected {
+    color: #cc241d;
+}
+
+#network.linked {
+    color: #d79921;
+}
+
+/* Battery */
+#battery {
+    color: #b8bb26;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #8ec07c;
+}
+
+#battery.warning:not(.charging) {
+    color: #fabd2f;
+}
+
+#battery.critical:not(.charging) {
+    color: #fb4934;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { color: #cc241d; }
+}
+
+/* Bluetooth */
+#bluetooth {
+    color: #83a598;
+}
+
+#bluetooth.connected {
+    color: #458588;
+}
+
+#bluetooth.off {
+    color: #504945;
+}
+
+/* Tray */
+#tray {
+    padding: 0 10px 0 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #cc241d;
+    border-radius: 4px;
+}
+
+/* Tooltip */
+tooltip {
+    background: #1d2021;
+    border: 1px solid #3c3836;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: #ebdbb2;
+    font-size: 12px;
+}
+
+tooltip label {
+    color: #ebdbb2;
+}
