@@ -42,3 +42,10 @@ PROMPT='%F{cyan}%~%f %# '
 
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# SSH: use the systemd user ssh-agent (persistent across shells)
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+
+# Private env (API keys etc.) — not tracked by git
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
