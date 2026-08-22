@@ -67,6 +67,7 @@ window#waybar {
 }
 
 /* Right-side module shared base */
+#pulseaudio,
 #network,
 #battery,
 #bluetooth,
@@ -74,6 +75,15 @@ window#waybar {
     padding: 0 12px;
     color: #d5c4a1;
     transition: color 150ms ease;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #d3869b;
+}
+
+#pulseaudio.muted {
+    color: #504945;
 }
 
 /* Network */
